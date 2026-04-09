@@ -5,9 +5,11 @@ WORKDIR /app
 ENV PORT=3000
 
 COPY package.json package-lock.json tsconfig.json ./
+RUN npm ci
+
 COPY src ./src
 
-RUN npm ci
+
 RUN npm run build
 
 FROM node:20-alpine AS runner

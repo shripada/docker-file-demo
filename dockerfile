@@ -1,4 +1,4 @@
-FROM node:20-alpine
+FROM node:20-alpine AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,14 @@ COPY src ./src
 RUN npm ci
 RUN npm run build
 
+FROM node:20-alpine AS runner
+
+WORKDIR /app
+
 ENV NODE_ENV=production
+ENV PORT=3000
+
+COPY --from=builder /app/dist ./dist
 
 EXPOSE 3000
 
